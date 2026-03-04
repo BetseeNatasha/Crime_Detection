@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Detection - Input Form</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stylee.css') }}">
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f7fc;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            width: 80%;
+            margin: 0 auto;
+            padding-top: 50px;
+        }
+
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+
+        .form-container {
+            background-color: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .form-container h2 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #555;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            font-size: 14px;
+            border-radius: 4px;
+            border: 1px solid #ddd;
+            background-color: #fafafa;
+            transition: border 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            border-color: #4CAF50;
+            background-color: #fff;
+            outline: none;
+        }
+
+        .form-group select {
+            height: 45px;
+        }
+
+        .form-group button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+            transition: background-color 0.3s ease;
+        }
+
+        .form-group button:hover {
+            background-color: #45a049;
+        }
+
+        .form-group button:active {
+            background-color: #388e3c;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .form-footer a {
+            color: #4CAF50;
+            text-decoration: none;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
+        }
+
+        .form-container input,
+        .form-container select {
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>Crime Detection</h1>
+
+        <div class="form-container">
+            <h2>Enter Crime Information</h2>
+
+            <form action="/prediction" method="POST">
+                <!-- State -->
+                <!-- State -->
+        <div class="form-group">
+            <label for="state">State</label>
+            <select name="State" id="state" required>
+                <option value="" disabled selected>Select State</option>
+                <option value="0">A & N ISLANDS</option>
+                <option value="1">ANDHRA PRADESH</option>
+                <option value="2">ARUNACHAL PRADESH</option>
+                <option value="3">ASSAM</option>
+                <option value="4">BIHAR</option>
+                <option value="5">CHANDIGARH</option>
+                <option value="6">CHHATTISGARH</option>
+                <option value="7">D & N HAVELI</option>
+                <option value="8">D&N HAVELI</option>
+                <option value="9">DAMAN & DIU</option>
+                <option value="10">DELHI UT</option>
+                <option value="11">GOA</option>
+                <option value="12">GUJARAT</option>
+                <option value="13">HARYANA</option>
+                <option value="14">HIMACHAL PRADESH</option>
+                <option value="15">JAMMU & KASHMIR</option>
+                <option value="16">JHARKHAND</option>
+                <option value="17">KARNATAKA</option>
+                <option value="18">KERALA</option>
+                <option value="19">LAKSHADWEEP</option>
+                <option value="20">MADHYA PRADESH</option>
+                <option value="21">MAHARASHTRA</option>
+                <option value="22">MANIPUR</option>
+                <option value="23">MEGHALAYA</option>
+                <option value="24">MIZORAM</option>
+                <option value="25">NAGALAND</option>
+                <option value="26">ODISHA</option>
+                <option value="27">PUDUCHERRY</option>
+                <option value="28">PUNJAB</option>
+                <option value="29">RAJASTHAN</option>
+                <option value="30">SIKKIM</option>
+                <option value="31">TAMIL NADU</option>
+                <option value="32">TELANGANA</option>
+                <option value="33">TRIPURA</option>
+                <option value="34">UTTAR PRADESH</option>
+                <option value="35">UTTARAKHAND</option>
+                <option value="36">WEST BENGAL</option>
+            </select>
+        </div>
+
+
+                <!-- Kidnap and Assault -->
+                <div class="form-group">
+                    <label for="kidnap_assault">Kidnap and Assault</label>
+                    <input type="number" id="kidnap_assault" name="Kidnap_Assault" placeholder="Enter Kidnap and Assault Cases" min="0" required>
+                </div>
+
+                <!-- Dowry Deaths -->
+                <div class="form-group">
+                    <label for="dowry_deaths">Dowry Deaths</label>
+                    <input type="number" id="dowry_deaths" name="Dowry_Deaths" placeholder="Enter Dowry Deaths" min="0" required>
+                </div>
+
+                <!-- Assault on Women -->
+                <div class="form-group">
+                    <label for="assault_women">Assault on Women</label>
+                    <input type="number" id="assault_women" name="Assault_on_Women" placeholder="Enter Assault on Women Cases" min="0" required>
+                </div>
+
+                <!-- Assault on Minors -->
+                <div class="form-group">
+                    <label for="assault_minors">Assault on Minors</label>
+                    <input type="number" id="assault_minors" name="Assault_on_Minors" placeholder="Enter Assault on Minors Cases" min="0" required>
+                </div>
+
+                <!-- Domestic Violence -->
+                <div class="form-group">
+                    <label for="domestic_violence">Domestic Violence</label>
+                    <input type="number" id="domestic_violence" name="Domestic_Violence" placeholder="Enter Domestic Violence Cases" min="0" required>
+                </div>
+
+                <!-- Witchcraft -->
+                <div class="form-group">
+                    <label for="witchcraft">Witchcraft</label>
+                    <input type="number" id="witchcraft" name="Witchcraft" placeholder="Enter Witchcraft Cases" min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <button type="submit">Submit</button>
+                </div>
+            </form>
+        </div>
+
+        <div class="form-footer">
+            <p>Back To Home <a href="/">Click here</a></p>
+        </div>
+    </div>
+
+</body>
+</html>

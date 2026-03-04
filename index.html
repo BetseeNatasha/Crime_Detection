@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stylee.css') }}">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <h1>Crime Detection</h1>
+            <nav>
+                <a href="{{ url_for('login') }}" class="btn">Login</a>
+                <a href="{{ url_for('register') }}" class="btn">Register</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="intro">
+        {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <ul class="flash-messages">
+                        {% for category, message in messages %}
+                            <li class="flash-message {{ category }}">{{ message }}</li>
+                        {% endfor %}
+                    </ul>
+                {% endif %}
+        {% endwith %}
+        <div class="container">
+            <h2>What is Crime Detection?</h2>
+            <p>Crime detection refers to the identification and analysis of criminal activities. Our platform utilizes machine learning models and data analysis to detect crime patterns and provide insights to law enforcement and authorities.</p>
+        </div>
+    </section>
+
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Step 1: Submit Crime Data</h3>
+                    <p>Upload crime-related data such as reports, incidents, or location-based details to begin the detection process.</p>
+                </div>
+                <div class="card">
+                    <h3>Step 2: Analyze Data</h3>
+                    <p>Our system processes the data using machine learning algorithms to detect crime patterns and trends.</p>
+                </div>
+                <div class="card">
+                    <h3>Step 3: Get Results</h3>
+                    <p>Receive detailed reports that highlight areas of concern, trends, and potential criminal activities based on the analysis.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Crime Detection System. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>

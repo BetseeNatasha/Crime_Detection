@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Detection Result</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/stylee.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #333333;
+            color: #fff;
+            padding: 10px 0;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+
+        nav {
+            margin-top: 10px;
+        }
+
+        nav .btn {
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            margin: 0 10px;
+            background-color: #555;
+            border-radius: 5px;
+        }
+
+        nav .btn:hover {
+            background-color: #444;
+        }
+
+        .btn.active {
+            background-color: #007bff;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 30px auto;
+            background-color: #ffffff55;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h2, h3 {
+            color: #333;
+        }
+
+        .result {
+            margin-bottom: 30px;
+        }
+
+        .rape-counts {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: #c00;
+        }
+
+        .crime-categories ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .crime-categories li {
+            background: #ffffff89;
+            margin: 10px 0;
+            padding: 10px;
+            border-left: 5px solid #007bff;
+        }
+
+        .crime-categories li strong {
+            color: #333;
+        }
+
+        .suggestion ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .suggestion li {
+            margin: 10px 0;
+            font-size: 1.1em;
+        }
+
+        footer {
+            text-align: center;
+            padding: 15px;
+            background-color: #333;
+            color: white;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+
+        footer p {
+            margin: 0;
+        }
+
+        .intro, .statistics {
+            margin-bottom: 40px;
+        }
+
+        .intro p, .statistics p {
+            font-size: 1.2em;
+            color: #555;
+        }
+
+        .statistics table {
+            width: 100%;
+            margin-top: 20px;
+            border-collapse: collapse;
+        }
+
+        .statistics th, .statistics td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+
+        .statistics th {
+            background-color: #9a9a9a91;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Crime Detection Results</h1>
+        <nav>
+            <a href="{{ url_for('index') }}" class="btn">Home</a>
+            <a class="btn active">Result</a>
+            <a href="{{ url_for('logout') }}" class="btn">Logout</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Introduction Section -->
+        <div class="intro">
+            <h2>Introduction</h2>
+            <p>Our Crime Detection System is designed to help identify and assess various types of crimes, including physical assault, domestic violence, and other criminal activities. By analyzing data and reports, we aim to bring greater awareness and offer resources for better responses.</p>
+        </div>
+
+        <!-- Crime Detection Result -->
+        <div class="result-container">
+            <div class="result" style="margin-top: 20px;">
+                <h3>Crime Detection Result (Rape Counts):</h3>
+                <p class="rape-counts">Rape counts detected: <strong> {{ result }}</strong></p>
+            </div>
+
+            <!-- Crime Categories Analyzed -->
+            <div class="crime-categories">
+                <h3>Crime Categories Analyzed:</h3>
+                <ul>
+                    <li><strong>Kidnap and Assault:</strong> Incidents involving the unlawful abduction and physical harm to individuals.</li>
+                    <li><strong>Dowry Deaths:</strong> Crimes associated with dowry-related violence leading to fatalities.</li>
+                    <li><strong>Assault on Women:</strong> Physical violence directed at women, including sexual and physical assault.</li>
+                    <li><strong>Assault on Minors:</strong> Crimes involving the abuse or physical harm of individuals under 18 years old.</li>
+                    <li><strong>Domestic Violence:</strong> Abuse that occurs within domestic settings, including physical, emotional, and psychological violence.</li>
+                    <li><strong>Witchcraft:</strong> Accusations or attacks based on beliefs involving witchcraft or black magic.</li>
+                </ul>
+            </div>
+
+            <!-- Statistics Overview -->
+            <div class="statistics">
+                <h3>Crime Statistics Overview</h3>
+                <p>Below is a summary of recent crime statistics related to the categories mentioned earlier:</p>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Crime Type</th>
+                            <th>Number of Incidents</th>
+                            <th>Percentage of Total</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Kidnap and Assault</td>
+                            <td>120</td>
+                            <td>18%</td>
+                        </tr>
+                        <tr>
+                            <td>Dowry Deaths</td>
+                            <td>50</td>
+                            <td>7%</td>
+                        </tr>
+                        <tr>
+                            <td>Assault on Women</td>
+                            <td>200</td>
+                            <td>30%</td>
+                        </tr>
+                        <tr>
+                            <td>Assault on Minors</td>
+                            <td>75</td>
+                            <td>11%</td>
+                        </tr>
+                        <tr>
+                            <td>Domestic Violence</td>
+                            <td>300</td>
+                            <td>44%</td>
+                        </tr>
+                        <tr>
+                            <td>Witchcraft</td>
+                            <td>40</td>
+                            <td>6%</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <!-- Suggestion Section -->
+            <div class="suggestion" style="margin-bottom: 50px;">
+                <h3>What You Can Do:</h3>
+                <p>If you believe a crime has occurred, we recommend the following actions:</p>
+                <ul>
+                    <li>Report the incident to the nearest law enforcement agency.</li>
+                    <li>Seek immediate help from crisis centers, especially for victims of assault or domestic violence.</li>
+                    <li>Verify details of the incident with official reports and reliable sources.</li>
+                    <li>If the situation involves minors, alert child protection services and relevant authorities immediately.</li>
+                </ul>
+                <p>It is essential to stay vigilant and ensure that we work together to create a safer environment for everyone.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Crime Detection System. All rights reserved.</p>
+    </footer>
+</body>
+</html>

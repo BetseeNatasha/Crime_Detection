@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Detection System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <!-- Header and Navigation -->
+    <header>
+        <div class="container">
+            <h1 class="logo">Crime Detection System</h1>
+            <nav>
+                <ul>
+                    <li><a href="/">Home</a></li>
+                    <li><a href="/form">Crime Prediction</a></li>
+                    <li><a href="{{ url_for('logout') }}">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content" style="color: black;">
+            <h2>Detect and Prevent Crime with Technology</h2>
+            <p>Utilize advanced machine learning models to predict crime patterns and enhance public safety.</p>
+            <a href="/form" class="btn primary-btn">Start Prediction</a>
+        </div>
+    </section>
+
+    <!-- Introduction Section -->
+    <section class="intro">
+        <div class="container">
+            <h2>What is Crime Detection?</h2>
+            <p>Crime detection involves analyzing data like crime reports, geographical information, and historical crime data to predict potential crime hotspots. By leveraging predictive models, authorities can better allocate resources and prevent crime before it happens.</p>
+        </div>
+    </section>
+
+    <!-- How It Works Section -->
+    <section class="how-it-works">
+        <div class="container">
+            <h2>How It Works</h2>
+            <div class="cards">
+                <div class="card">
+                    <h3>Step 1: Input Crime Data</h3>
+                    <p>Enter relevant crime data such as location, time, and type of crime. Other factors like weather conditions may also be included.</p>
+                </div>
+                <div class="card">
+                    <h3>Step 2: Predict Crime Patterns</h3>
+                    <p>The system processes the data and predicts where and when crimes are most likely to occur based on historical patterns.</p>
+                </div>
+                <div class="card">
+                    <h3>Step 3: Receive Insights</h3>
+                    <p>Get actionable insights and predictions that help law enforcement prioritize resources, reduce crime rates, and enhance public safety.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Section -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Crime Detection System. All Rights Reserved.</p>
+        </div>
+    </footer>
+</body>
+
+</html>
